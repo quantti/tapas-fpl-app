@@ -1,6 +1,8 @@
 import { Users } from 'lucide-react';
 import { useMemo } from 'react';
 
+import { BRANDING } from 'src/config';
+
 import {
   calculateOwnership,
   buildTemplateTeam,
@@ -63,7 +65,9 @@ export function LeagueTemplateTeam({ managerDetails, playersMap, teamsMap }: Pro
 
   return (
     <Card data-testid="league-template-team">
-      <CardHeader icon={<Users size={16} color="#14B8A6" />}>Tapas and Tackles Template</CardHeader>
+      <CardHeader icon={<Users size={16} color="#14B8A6" />}>
+        {BRANDING.leagueName} Template
+      </CardHeader>
       <PitchLayout players={pitchPlayers} renderPlayer={renderPlayer} />
     </Card>
   );

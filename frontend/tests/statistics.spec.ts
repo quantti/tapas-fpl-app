@@ -28,6 +28,12 @@ test.describe('Statistics - Responsive Layout', () => {
     await expect(header).toBeVisible();
   });
 
+  test('template team uses the configured league name', async ({ page }) => {
+    await expect(
+      page.getByTestId('league-template-team').getByText('FPL League Template')
+    ).toBeVisible();
+  });
+
   test('statistics title is visible', async ({ page }) => {
     const title = page.locator('h1');
     await expect(title).toContainText('Statistics');

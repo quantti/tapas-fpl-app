@@ -19,8 +19,9 @@ export default defineConfig({
   // This ensures no dev-only features (like React Query Devtools) appear in screenshots
   webServer: {
     command: 'npm run build && npm run preview',
+    env: { VITE_LEAGUE_NAME: 'FPL League', VITE_OWNER_NAME: '' },
     url: 'http://localhost:4173',
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     timeout: 120000,
   },
 });

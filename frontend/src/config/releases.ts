@@ -12,6 +12,19 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: 'Next Release',
+    date: '',
+    items: [
+      {
+        title: 'Configurable Display Names',
+        description:
+          'Read the league and owner display names from build settings instead of hardcoding them in the app.',
+        type: 'fix',
+      },
+    ],
+  },
+
+  {
     version: '0.45.1',
     date: 'September 15, 2026',
     items: [

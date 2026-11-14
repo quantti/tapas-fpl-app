@@ -10,6 +10,8 @@ declare module '*.svg?react' {
 
 interface ImportMetaEnv {
   readonly VITE_API_URL: string;
+  readonly VITE_LEAGUE_NAME?: string;
+  readonly VITE_OWNER_NAME?: string;
 }
 
 interface ImportMeta {

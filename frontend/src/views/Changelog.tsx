@@ -1,5 +1,7 @@
 import { Sparkles, Bug, Clock } from 'lucide-react';
 
+import { BRANDING } from 'src/config';
+
 import { releases, type Release } from '../config/releases';
 
 import * as styles from './Changelog.module.css';
@@ -61,7 +63,7 @@ export function Changelog() {
       <div className={styles.content}>
         <div className={styles.header}>
           <h1 className={styles.title}>What&apos;s New</h1>
-          <p className={styles.subtitle}>Updates and improvements to Tapas &amp; Tackles</p>
+          <p className={styles.subtitle}>Updates and improvements to {BRANDING.leagueName}</p>
         </div>
         <div className={styles.releases}>
           {releases

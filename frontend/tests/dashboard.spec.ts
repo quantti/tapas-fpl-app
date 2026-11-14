@@ -2,6 +2,7 @@ import { test, expect } from './fixtures/test-fixtures';
 import { waitForPageReady, VIEWPORTS } from './helpers/page-utils';
 
 const GAP_CELL = 'td:nth-child(5)';
+const LEAGUE_NAME = 'FPL League';
 
 // =============================================================================
 // Dashboard Page Tests
@@ -20,7 +21,9 @@ test.describe('Dashboard - Responsive Layout', () => {
   });
 
   test('page title is correct', async ({ page }) => {
-    await expect(page).toHaveTitle('Tapas and Tackles');
+    await expect(page).toHaveTitle(LEAGUE_NAME);
+    const manifest = await page.request.get('/site.webmanifest');
+    expect(await manifest.json()).toMatchObject({ name: LEAGUE_NAME, short_name: LEAGUE_NAME });
   });
 
   test('header is visible', async ({ page }) => {
@@ -58,7 +61,7 @@ test.describe('Dashboard - Mobile', () => {
   test('header displays logo', async ({ page }) => {
     const logo = page.locator('[class*="logo"]');
     await expect(logo).toBeVisible();
-    await expect(logo).toContainText('Tapas & Tackles');
+    await expect(logo).toContainText(LEAGUE_NAME);
   });
 
   test('hamburger menu opens and closes', async ({ page }) => {

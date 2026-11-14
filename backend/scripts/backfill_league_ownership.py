@@ -48,7 +48,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Default league (Tapas and Tackles)
+# Default league
 DEFAULT_LEAGUE_ID = 242017
 
 

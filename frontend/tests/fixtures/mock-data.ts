@@ -930,7 +930,7 @@ export function mockPicksResponse(entryId: number, gw: number) {
 export const mockLeagueResponse = {
   league: {
     id: MOCK_LEAGUE_ID,
-    name: 'Tapas & Tackles',
+    name: 'FPL League',
     created: '2025-07-01T00:00:00Z',
     admin_entry: MOCK_MANAGER_IDS.manager1,
     start_event: 1,

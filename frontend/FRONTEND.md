@@ -172,6 +172,20 @@ import { BenchPoints } from 'features/BenchPoints'
 
 ## Local Development
 
+### Display names
+
+Copy `frontend/.env.example` to `frontend/.env.local` and set `VITE_LEAGUE_NAME` and
+`VITE_OWNER_NAME`. The local file is ignored by Git. Without settings, the app uses
+`FPL League` and an empty owner name. Restart the dev server after changing them.
+
+Set the same variables in Vercel's build environment for production, then rebuild.
+They are public display values included in the browser bundle, not secrets.
+The league name also sets the HTML title and web app manifest. League IDs remain
+in `src/config.ts`; these settings only change display names.
+
+E2E builds use generic display names regardless of local settings. Local seed data
+uses a demo owner and league instead of personal display settings.
+
 ### Full Stack (Frontend + Backend)
 
 ```bash

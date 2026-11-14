@@ -1,3 +1,5 @@
+import { BRANDING } from 'src/config';
+
 import * as styles from './Footer.module.css';
 
 export function Footer() {
@@ -7,7 +9,9 @@ export function Footer() {
 
   return (
     <footer className={styles.Footer}>
-      <p>© {yearDisplay} Kari Vänttinen</p>
+      <p>
+        © {yearDisplay} {BRANDING.ownerName}
+      </p>
     </footer>
   );
 }

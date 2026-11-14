@@ -235,7 +235,7 @@ TEST_MANAGERS = [
     (2724410, "Del río al mar", "Matt", "Miles"),
     (2346868, "Fochez Athletic", "William", "Forrest"),
     (10519805, "Soccerballers", "Kevin", "Jeffery"),
-    (91555, "FC Overthink", "Kari", "Vänttinen"),
+    (5, "Demo Team", "Demo", "Manager"),
     (577243, "The Fogging Standard", "Adam", "Samuel"),
     (3557067, "Carlos", "Carlos", "Bennetts"),
     (1744062, "Bensby Babes", "Ben", "Johnson"),
@@ -296,7 +296,7 @@ async def seed_league(conn: asyncpg.Connection, season_id: int) -> None:
     print(f"Seeding league {TEST_LEAGUE_ID}...")
     await conn.execute("""
         INSERT INTO league (id, season_id, name, league_type, scoring, start_event)
-        VALUES ($1, $2, 'Tapas & Tackles', 'x', 'c', 1)
+        VALUES ($1, $2, 'Demo League', 'x', 'c', 1)
         ON CONFLICT (id, season_id) DO NOTHING
     """, TEST_LEAGUE_ID, season_id)
     print("  \u2713 Seeded league")
