@@ -8,10 +8,8 @@ dist/
 
 # Environment files
 .env
-.env.local
-.env.*.local
-.env.prod
-.env.vercel
+.env.*
+!.env.example
 .dev.vars
 
 # IDE
