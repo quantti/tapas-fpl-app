@@ -735,9 +735,9 @@ class TestHistoryStatsBusinessLogic:
     ):
         """Free transfers should account for carries and hits."""
         mock_members = [{"id": 123, "player_name": "John Doe", "team_name": "FC John"}]
-        # GW1: 0 transfers → 1 - 0 = 1, +1 = 2 FT
-        # GW2: 1 transfer → 2 - 1 = 1, +1 = 2 FT
-        # GW3: 2 transfers with hit → 2 - 2 = 0, +1 = 1 FT
+        # GW1: initial squad → 1 FT for GW2
+        # GW2: 1 transfer → 1 FT for GW3
+        # GW3: 2 transfers with one hit → 1 FT for GW4
         # GW4: 0 transfers → 1 - 0 = 1, +1 = 2 FT
         # Result: 2 FT remaining
         mock_history = [
@@ -820,7 +820,7 @@ class TestHistoryStatsBusinessLogic:
     ):
         """Free transfers max should be 5 starting from 2024/25 season."""
         mock_members = [{"id": 123, "player_name": "John Doe", "team_name": "FC John"}]
-        # 6 gameweeks with no transfers - would accumulate 7 FT without cap
+        # 6 gameweeks with no transfers - would accumulate 6 FT without cap
         mock_history = [
             {
                 "manager_id": 123,

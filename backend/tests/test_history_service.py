@@ -154,24 +154,24 @@ class TestCalculateFreeTransfers:
         history: list[ManagerHistoryRow] = []
         assert calculate_free_transfers(history, current_gameweek=1) == 1
 
-    def test_carries_unused_transfer(self):
-        """Unused transfer should carry to next week (max 2 pre-2024/25)."""
+    def test_initial_squad_does_not_bank_a_transfer_for_gw2(self):
+        """The first weekly allowance is one, even if no GW1 transfers were recorded."""
         from app.services.history import calculate_free_transfers
 
         history: list[ManagerHistoryRow] = [
-            _make_history_row(gameweek=1, transfers_made=0),  # +1 carry
+            _make_history_row(gameweek=1, transfers_made=0),
         ]
-        assert calculate_free_transfers(history, current_gameweek=2) == 2
+        assert calculate_free_transfers(history, current_gameweek=2) == 1
 
     def test_max_five_transfers_from_2024_25(self):
         """From 2024/25 season, max FT should be 5."""
         from app.services.history import calculate_free_transfers
 
-        # 4 gameweeks with no transfers = 5 banked
+        # Roll the GW2–5 allowances into GW6.
         history: list[ManagerHistoryRow] = [
-            _make_history_row(gameweek=i, transfers_made=0) for i in range(1, 5)
+            _make_history_row(gameweek=i, transfers_made=0) for i in range(1, 6)
         ]
-        result = calculate_free_transfers(history, current_gameweek=5, season_id=1)
+        result = calculate_free_transfers(history, current_gameweek=6, season_id=1)
         assert result == 5
 
     def test_max_five_not_exceeded(self):
@@ -191,11 +191,11 @@ class TestCalculateFreeTransfers:
 
         # FPL API returns negative transfers_cost for hits (just indicates penalty)
         history: list[ManagerHistoryRow] = [
-            _make_history_row(gameweek=1, transfers_made=0),  # 1 → 2 FT
-            _make_history_row(gameweek=2, transfers_made=0),  # 2 → 3 FT
-            _make_history_row(gameweek=3, transfers_made=3, transfers_cost=-8),  # Use 3, FT = 0, +1 → 1 FT
+            _make_history_row(gameweek=1, transfers_made=0),
+            _make_history_row(gameweek=2, transfers_made=0),
+            _make_history_row(gameweek=3, transfers_made=4, transfers_cost=-8),
         ]
-        # After hit: used all 3 FT, depleted to 0, then +1 = 1 FT
+        # Two free transfers and two paid transfers leave one FT for GW4.
         result = calculate_free_transfers(history, current_gameweek=4)
         assert result == 1
 
@@ -204,25 +204,24 @@ class TestCalculateFreeTransfers:
         from app.services.history import calculate_free_transfers
 
         history: list[ManagerHistoryRow] = [
-            _make_history_row(gameweek=1, transfers_made=0),  # 1 → 2 FT
-            _make_history_row(gameweek=2, transfers_made=0),  # 2 → 3 FT
-            _make_history_row(gameweek=3, active_chip="wildcard", transfers_made=5),  # Wildcard: preserve 3 FT, NO +1
+            _make_history_row(gameweek=1, transfers_made=0),
+            _make_history_row(gameweek=2, transfers_made=0),
+            _make_history_row(gameweek=3, active_chip="wildcard", transfers_made=5),
         ]
-        # After wildcard GW: FT preserved (3), NO +1 during WC week
-        result = calculate_free_transfers(history, current_gameweek=4)
-        assert result == 3
+        assert calculate_free_transfers(history, current_gameweek=4) == 2
 
     def test_free_hit_preserves_transfers_no_gain(self):
         """Free hit preserves banked FT but does NOT give +1 during FH week."""
         from app.services.history import calculate_free_transfers
 
         history: list[ManagerHistoryRow] = [
-            _make_history_row(gameweek=1, transfers_made=0),  # Bank 1 → 2
-            _make_history_row(gameweek=2, active_chip="freehit", transfers_made=10),  # Free hit: preserve 2, NO +1
+            _make_history_row(gameweek=1, transfers_made=0),
+            _make_history_row(gameweek=2, transfers_made=0),
+            _make_history_row(gameweek=3, active_chip="freehit", transfers_made=10),
+            _make_history_row(gameweek=4, transfers_made=0),
         ]
-        # After free hit GW completes: preserve 2 FT (transfers don't count), NO +1 during FH week
-        result = calculate_free_transfers(history, current_gameweek=3)
-        assert result == 2
+        assert calculate_free_transfers(history[:3], current_gameweek=4) == 2
+        assert calculate_free_transfers(history, current_gameweek=5) == 3
 
     def test_processes_current_gameweek_data(self):
         """Should process current GW data when deadline passed (frontend sends GW+1)."""
@@ -231,13 +230,13 @@ class TestCalculateFreeTransfers:
         # Scenario: at GW3 with deadline passed, frontend sends current_gameweek=4
         # History includes GW1-3 data
         history: list[ManagerHistoryRow] = [
-            _make_history_row(gameweek=1, transfers_made=0),  # 1 → 2 FT
-            _make_history_row(gameweek=2, transfers_made=1),  # 2 - 1 = 1, +1 → 2 FT
-            _make_history_row(gameweek=3, transfers_made=0),  # 2 - 0 = 2, +1 → 3 FT
+            _make_history_row(gameweek=1, transfers_made=0),
+            _make_history_row(gameweek=2, transfers_made=1),
+            _make_history_row(gameweek=3, transfers_made=0),
         ]
         # Frontend passes GW+1 when deadline passed, so backend adds +1 for GW3
         result = calculate_free_transfers(history, current_gameweek=4)
-        assert result == 3
+        assert result == 2
 
 
 # =============================================================================
@@ -873,7 +872,7 @@ class TestHistoryServiceGetLeagueStats:
 
         john = result["free_transfers"][0]
         assert john["manager_id"] == 123
-        assert john["free_transfers"] == 3  # 1 + 2 carried (max 5)
+        assert john["free_transfers"] == 2  # Rolled the GW2 allowance into GW3
 
 
 # =============================================================================

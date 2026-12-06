@@ -23,7 +23,7 @@ Comprehensive Fantasy Premier League rules reference for the 2026/27 season.
 
 | Rule | Value |
 |------|-------|
-| Starting FT (GW1) | 1 |
+| Opening deadline | Initial squad selection is unlimited; 1 FT for GW2 |
 | Weekly gain | +1 after each completed GW |
 | Maximum banked | **5** (changed from 2 in 2024/25) |
 | Transfer cost (hit) | -4 points per extra transfer |

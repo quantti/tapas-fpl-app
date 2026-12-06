@@ -157,7 +157,7 @@ def calculate_free_transfers(
     From 2024/25 season (season_id=1), max FT is 5 (previously 2).
 
     Rules:
-    - Start with 1 FT at GW1
+    - Initial squad selection is unlimited; the first weekly FT is for GW2
     - Unused FT carries forward (max 5 for 2024/25+, max 2 for older seasons)
     - After each completed GW: gain +1 FT (capped at max)
     - Normal transfers: consume from FT (capped at 0), then +1 at GW end
@@ -185,12 +185,14 @@ def calculate_free_transfers(
     # Sort history by gameweek
     sorted_history = sorted(history, key=lambda x: x["gameweek"])
 
-    ft = 1  # Start with 1 FT
+    ft = 1  # First allowance after the opening deadline
 
     for row in sorted_history:
         gw = row["gameweek"]
         if gw > current_gameweek:
             break
+        if gw == 1:
+            continue  # Initial squad selection cannot roll an unused transfer.
 
         chip = row.get("active_chip")
         transfers_made = row.get("transfers_made", 0)
