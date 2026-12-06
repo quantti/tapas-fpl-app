@@ -99,6 +99,7 @@ test.describe('Dashboard - Mobile', () => {
   });
 
   test('captain names and chip badges stay on one line', async ({ page }) => {
+    await expect(page.getByRole('heading', { name: 'Captains', exact: true })).toBeHidden();
     await page.setViewportSize({ width: 430, height: 844 });
     const table = page.getByTestId('standings-table');
     const captain = table.locator('tbody tr').first().locator('td:nth-child(7) span');
@@ -243,6 +244,10 @@ test.describe('Dashboard - Desktop', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
     await waitForPageReady(page);
+  });
+
+  test('captains panel is visible on desktop', async ({ page }) => {
+    await expect(page.getByRole('heading', { name: 'Captains', exact: true })).toBeVisible();
   });
 
   test('app container has desktop padding', async ({ page }) => {

@@ -162,6 +162,10 @@
   .captainsPanel {
     padding: var(--space-12) var(--space-16);
 
+    @media (max-width: 640px) {
+      display: none;
+    }
+
     .panelTitle {
       display: flex;
       align-items: center;
