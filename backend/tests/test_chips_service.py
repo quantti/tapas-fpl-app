@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, TypedDict
 
 import pytest
 
+from app.services.fpl_client import LeagueMember, LeagueStandings
 from tests.conftest import MockDB
 
 if TYPE_CHECKING:
@@ -755,6 +756,26 @@ class TestChipsServiceSyncManagerChips:
 class TestChipsServiceSyncLeagueChips:
     """Tests for ChipsService.sync_league_chips method."""
 
+    async def test_sync_includes_manager_who_joined_after_first_sync(
+        self, chips_service: "ChipsService", mock_db: MockDB
+    ):
+        from unittest.mock import AsyncMock
+
+        from app.services.fpl_client import ChipUsage
+
+        client = AsyncMock()
+        client.get_league_standings.return_value = LeagueStandings(10, "League", [
+            LeagueMember(100, "First Manager", "First", 1, 50),
+            LeagueMember(200, "New Manager", "New", 2, 40),
+        ])
+        client.get_entry_history.side_effect = [[], [ChipUsage(name="freehit", event=14)]]
+        mock_db.conn.fetch.return_value = [{"manager_id": 100, "player_name": "First Manager"}]
+        with mock_db:
+            assert await chips_service.sync_league_chips(10, 2, client) == (1, 0, 2)
+
+        assert mock_db.conn.executemany.await_args.args[1] == [(10, 200, 2, 2, 40)]
+        client.get_entry_history.assert_any_await(200)
+
     async def test_syncs_chips_for_all_league_members(
         self, chips_service: "ChipsService", mock_db: MockDB
     ):
@@ -774,7 +795,10 @@ class TestChipsServiceSyncLeagueChips:
             [ChipUsage(name="bboost", event=8)],  # Jane's chips
         ]
 
-        # First call returns members, subsequent calls for chip saves
+        mock_fpl_client.get_league_standings.return_value = LeagueStandings(98765, "League", [
+            LeagueMember(row["manager_id"], row["player_name"], "Team", 1, 0)
+            for row in mock_league_members
+        ])
         mock_db.conn.fetch.return_value = mock_league_members
 
         with mock_db:
@@ -788,6 +812,16 @@ class TestChipsServiceSyncLeagueChips:
         mock_fpl_client.get_entry_history.assert_any_call(123)
         mock_fpl_client.get_entry_history.assert_any_call(456)
 
+    async def test_archived_league_skips_live_sync(self, chips_service: "ChipsService", mock_db: MockDB):
+        from unittest.mock import AsyncMock
+
+        client = AsyncMock()
+        mock_db.conn.fetchval.return_value = False
+        with mock_db:
+            assert await chips_service.sync_league_chips(10, 1, client) == (0, 0, 0)
+        client.get_league_standings.assert_not_awaited()
+        mock_db.conn.execute.assert_not_awaited()
+
     async def test_returns_zero_for_empty_league(
         self, chips_service: "ChipsService", mock_db: MockDB
     ):
@@ -795,6 +829,7 @@ class TestChipsServiceSyncLeagueChips:
         from unittest.mock import AsyncMock
 
         mock_fpl_client = AsyncMock()
+        mock_fpl_client.get_league_standings.return_value = LeagueStandings(98765, "League", [])
         mock_db.conn.fetch.return_value = []  # No league members
 
         with mock_db:
@@ -831,6 +866,10 @@ class TestChipsServiceSyncLeagueChips:
             httpx.HTTPError("FPL API error"),  # Jane - fails with expected error type
             [ChipUsage(name="bboost", event=8)],  # Bob - success
         ]
+        mock_fpl_client.get_league_standings.return_value = LeagueStandings(98765, "League", [
+            LeagueMember(row["manager_id"], row["player_name"], "Team", 1, 0)
+            for row in mock_league_members
+        ])
 
         mock_db.conn.fetch.return_value = mock_league_members
 

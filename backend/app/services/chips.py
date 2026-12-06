@@ -151,8 +151,7 @@ class ChipsService:
         """
         Ensure league members are stored in the database.
 
-        If the league doesn't exist in the database, fetches from FPL API
-        and populates league, manager, and league_manager tables.
+        Fetch the current FPL standings and store any newly joined members.
 
         Uses advisory lock to prevent race conditions when multiple requests
         try to populate the same league concurrently.
@@ -166,20 +165,11 @@ class ChipsService:
         Returns:
             List of league members
         """
-        # Check if we already have this league's members
-        existing = await conn.fetch(_LEAGUE_MEMBERS_SQL, league_id, season_id)
+        # FPL standings and entry history only describe the current season.
+        if not await conn.fetchval("SELECT is_current FROM season WHERE id = $1", season_id):
+            return []
 
-        if existing:
-            return [
-                LeagueMember(
-                    manager_id=row["manager_id"],
-                    player_name=row["player_name"].strip(),
-                    team_name="",  # Not needed for chips
-                    rank=0,
-                    total_points=0,
-                )
-                for row in existing
-            ]
+        standings = await fpl_client.get_league_standings(league_id)
 
         # Use advisory lock to prevent concurrent sync attempts for same league
         # Lock key combines league_id and season_id to be unique
@@ -187,26 +177,11 @@ class ChipsService:
         try:
             await conn.execute("SELECT pg_advisory_lock($1)", lock_key)
 
-            # Double-check after acquiring lock (another request may have populated)
             existing = await conn.fetch(_LEAGUE_MEMBERS_SQL, league_id, season_id)
-            if existing:
-                return [
-                    LeagueMember(
-                        manager_id=row["manager_id"],
-                        player_name=row["player_name"].strip(),
-                        team_name="",
-                        rank=0,
-                        total_points=0,
-                    )
-                    for row in existing
-                ]
-
-            # Fetch from FPL API
-            logger.info(f"Fetching league {league_id} members from FPL API")
-            standings = await fpl_client.get_league_standings(league_id)
-
-            if not standings.members:
-                return []
+            existing_ids = {row["manager_id"] for row in existing}
+            missing = [m for m in standings.members if m.manager_id not in existing_ids]
+            if not missing:
+                return standings.members
 
             # Use transaction for atomicity
             async with conn.transaction():
@@ -224,7 +199,7 @@ class ChipsService:
 
                 # Batch insert managers
                 manager_data = []
-                for member in standings.members:
+                for member in missing:
                     name_parts = member.player_name.split(" ", 1)
                     first_name = name_parts[0] if name_parts else ""
                     last_name = name_parts[1] if len(name_parts) > 1 else ""
@@ -253,7 +228,7 @@ class ChipsService:
                         member.rank,
                         member.total_points,
                     )
-                    for member in standings.members
+                    for member in missing
                 ]
 
                 await conn.executemany(
@@ -266,7 +241,7 @@ class ChipsService:
                     league_manager_data,
                 )
 
-            logger.info(f"Stored {len(standings.members)} members for league {league_id}")
+            logger.info(f"Stored {len(missing)} new members for league {league_id}")
             return standings.members
 
         finally:
@@ -469,8 +444,7 @@ class ChipsService:
         Uses asyncio.gather for concurrent requests (FplApiClient handles rate limiting).
         Continues syncing other managers if individual manager sync fails.
 
-        If the league members aren't in the database yet, fetches them from the
-        FPL API and stores them first.
+        Refreshes current-season membership before fetching chip histories.
 
         Args:
             league_id: FPL league ID
@@ -480,7 +454,6 @@ class ChipsService:
         Returns:
             Tuple of (chips_synced, failed_count, total_members)
         """
-        # Ensure league members exist in DB (fetches from FPL API if needed)
         async with get_connection() as conn:
             members = await self._ensure_league_members(
                 conn, league_id, season_id, fpl_client
