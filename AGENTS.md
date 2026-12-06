@@ -173,7 +173,7 @@ appearances; absent optional metrics and incomplete DGWs must never become zeros
 
 | Service | Platform | URL |
 |---------|----------|-----|
-| Frontend + API Proxy | Vercel | https://tapas-and-tackles.live |
+| Frontend + API Proxy | Vercel | https://tapas-and-tackles.live, https://tapas-and-tackles.eu |
 | Backend | Fly.io | https://tapas-fpl-backend.fly.dev |
 | Database | Supabase | https://itmykooxrbrdbgqwsesb.supabase.co |
 
