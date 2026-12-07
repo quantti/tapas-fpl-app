@@ -123,6 +123,8 @@ npm run test:e2e:docker -- --update-snapshots  # Update visual snapshots
 ⚠️ **E2E Tests: ALWAYS use Docker!**
 Visual snapshots MUST be generated using `npm run test:e2e:docker`. Never use `npx playwright test` directly - local fonts/rendering differ from CI, causing snapshot mismatches.
 
+**Before every release push:** Run the Docker E2E suite and verify visual snapshots. For intentional UI changes, regenerate affected snapshots with `npm run test:e2e:docker -- --update-snapshots`, review the image diffs, and commit the updated PNGs with the change. Rerun without `--update-snapshots` to verify the baselines. Do not approve unexpected differences or skip the release check.
+
 ### Backend
 ```bash
 cd backend
