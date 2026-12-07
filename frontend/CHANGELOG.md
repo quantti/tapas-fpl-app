@@ -1,3 +1,14 @@
+## [0.45.4](https://github.com/quantti/tapas-fpl-app/compare/v0.45.3...v0.45.4) (2026-12-07)
+
+
+### Bug Fixes
+
+* **chips:** sync histories for newly joined league members ([414aaeb](https://github.com/quantti/tapas-fpl-app/commit/414aaebe8f5c5a049ad2607e8e86448dc06dc3d1))
+* **dashboard:** hide duplicate captains panel on mobile ([20fe960](https://github.com/quantti/tapas-fpl-app/commit/20fe9606ecaca5a3aa54c85978a264d9bc2dfbbd))
+* **frontend:** configure league and owner display names ([9f32595](https://github.com/quantti/tapas-fpl-app/commit/9f32595c5156b7b7f0b37cd10b4680d20deec172))
+* **security:** ignore env variants and bind dev database to localhost ([5e8af09](https://github.com/quantti/tapas-fpl-app/commit/5e8af0992207ff20b3db250b9df6de0e9e200dc2))
+* **stats:** start the free transfer bank after initial squad selection ([e2fee98](https://github.com/quantti/tapas-fpl-app/commit/e2fee987eaa4aee3ecca25dbbae86efb5622689f))
+
 ## [0.45.3](https://github.com/quantti/tapas-fpl-app/compare/v0.45.2...v0.45.3) (2026-10-12)
 
 

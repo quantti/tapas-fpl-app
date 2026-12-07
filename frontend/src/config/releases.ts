@@ -12,8 +12,8 @@ export interface Release {
 
 export const releases: Release[] = [
   {
-    version: 'Next Release',
-    date: '',
+    version: '0.45.4',
+    date: 'December 7, 2026',
     items: [
       {
         title: 'Configurable Display Names',
