@@ -8,7 +8,6 @@ import { test, expect } from '@playwright/test';
 const pages = [
   { path: '/', name: 'Dashboard' },
   { path: '/statistics', name: 'Statistics' },
-  { path: '/analytics', name: 'Analytics' },
 ];
 
 test.describe('Accessibility', () => {

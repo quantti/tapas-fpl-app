@@ -68,13 +68,6 @@ export function Header() {
           >
             Statistics
           </Link>
-          <Link
-            to="/analytics"
-            className={clsx(styles.navLink, location.pathname === '/analytics' && styles.active)}
-            onClick={() => setMenuOpen(false)}
-          >
-            Analytics
-          </Link>
           {isLoggedIn ? (
             <button
               type="button"

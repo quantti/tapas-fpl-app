@@ -63,14 +63,12 @@ A Fantasy Premier League companion app for tracking league standings, player sta
 - [x] Team value and hit stats
 - [x] Gameweek countdown banner
 - [x] Header navigation with hamburger menu
-- [x] Player recommendations (Punts, Defensive, Time to Sell)
 - [x] League Template Team (most owned starting XI)
 - [x] Graceful 503 error handling
 - [x] League recalculation banner
 - [x] Game Scores (live scores, match events, bonus points, DefCon)
 - [x] Player details modal (xG/xA stats, form, fixtures, history)
 - [x] Cookie consent banner (GDPR-compliant)
-- [x] Head-to-Head manager comparison with template overlap score
 - [x] Points Against - tracks FPL points conceded by each team
 
 ## Project Structure
@@ -83,7 +81,7 @@ tapas-fpl-app/
 │   ├── api/              # Vercel Serverless Functions (FPL proxy)
 │   ├── src/
 │   │   ├── App.tsx       # Router setup
-│   │   ├── views/        # Page components (Dashboard, Statistics, Analytics)
+│   │   ├── views/        # Page components (Dashboard, Statistics, Account)
 │   │   ├── components/   # Reusable UI components with .module.css
 │   │   ├── hooks/        # Custom React hooks
 │   │   ├── services/     # API client

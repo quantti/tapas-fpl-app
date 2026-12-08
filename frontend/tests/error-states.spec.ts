@@ -47,15 +47,6 @@ test.describe('FPL Updating Error State', () => {
     await expect(page.getByText('FPL is updating')).toBeVisible();
   });
 
-  test('Analytics shows FPL updating message on 503', async ({ page }) => {
-    await page.goto('/analytics');
-    await page.waitForSelector(FPL_UPDATING_SELECTOR, { timeout: 10000 });
-
-    const updating = page.getByTestId('fpl-updating');
-    await expect(updating).toBeVisible();
-    await expect(page.getByText('FPL is updating')).toBeVisible();
-  });
-
   test('FPL updating message visual snapshot - desktop', async ({ page }) => {
     await page.setViewportSize(VIEWPORTS.DESKTOP);
     await page.goto('/');

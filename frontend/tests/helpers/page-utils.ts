@@ -31,9 +31,6 @@ export const SELECTORS = {
 
   // Statistics page
   STATS_PATH: '/statistics',
-
-  // Analytics page
-  ANALYTICS_PATH: '/analytics',
 } as const;
 
 /**
@@ -50,7 +47,7 @@ export async function waitForPageReady(page: Page): Promise<void> {
 }
 
 /**
- * Wait for data to load in statistics/analytics pages.
+ * Wait for asynchronously loaded page data.
  * Use this after navigation or when waiting for async data.
  */
 export async function waitForDataLoad(page: Page): Promise<void> {

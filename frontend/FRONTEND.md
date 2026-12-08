@@ -10,10 +10,9 @@ React 18 + TypeScript + Vite application for the Tapas FPL companion app.
 |-------|-----------|-------------|
 | `/` | `Dashboard` | Main view: league standings, transfers, countdown |
 | `/statistics` | `Statistics` | Stats cards, bench points, captain success, charts |
-| `/analytics` | `Analytics` | Player recommendations |
 
 **Header Navigation:**
-- Hamburger menu with links to Dashboard, Statistics, Analytics, and Login
+- Hamburger menu with links to Dashboard, Statistics, and Login
 - Dark mode toggle (iOS-style switch)
 - Active page highlighting
 
@@ -24,14 +23,13 @@ api/                    # Vercel Serverless Functions
 ├── fpl/
 │   └── [...path].ts        # FPL API proxy (catch-all route)
 src/
-├── views/              # Page components (Dashboard, Statistics, Analytics)
+├── views/              # Page components (Dashboard, Statistics, Account)
 ├── features/           # Domain features with co-located code
 │   ├── BenchPoints/        # Component + CSS + index.ts
 │   ├── CaptainSuccess/     # Component + DifferentialModal + CSS
 │   ├── FreeTransfers/      # Component + CSS
 │   ├── LeaguePosition/     # Bump chart component
-│   ├── PlayerDetails/      # Player modal + HistoryTable
-│   └── Recommendations/    # Recommendations cards
+│   └── PlayerDetails/      # Player modal + HistoryTable
 ├── components/         # Shared UI components (Modal, Card, Spinner, etc.)
 ├── services/
 │   ├── api.ts              # FPL API client
@@ -1044,11 +1042,10 @@ Shows bonus points (3/2/1) and defensive contribution (DefCon) points per fixtur
 - **DefCon**: 2 points for meeting threshold (DEF: 10+ CBIT, MID/FWD: 12+ CBITr)
 
 ### Player Recommendations
-Three recommendation lists: Punts, Defensive, Time to Sell.
+The data layer provides three recommendation lists: Punts, Defensive, and Time to Sell. No page displays them.
 
 **Key files:**
 - `src/services/queries/useRecommendedPlayers.ts` - Core calculation logic with scoring algorithms
-- `src/features/Recommendations/Recommendations.tsx` - Three-card display component
 
 | Type | Ownership Filter | Description |
 |------|------------------|-------------|
@@ -1057,10 +1054,9 @@ Three recommendation lists: Punts, Defensive, Time to Sell.
 | Time to Sell | > 0% (owned) | Underperforming players |
 
 ### Head-to-Head Comparison
-Compare any two managers in the league with detailed statistics.
+The data layer compares any two managers in the league. No page displays the comparison.
 
 **Key files:**
-- `src/features/HeadToHead/HeadToHead.tsx` - Main component with matchup-style UI
 - `src/services/queries/useHeadToHeadComparison.ts` - Fetches and calculates comparison stats
 - `src/utils/comparison.ts` - Comparison utilities (formatting, CSS classes)
 - `src/utils/chips.ts` - Chip utilities including half-season tracking
@@ -1073,7 +1069,7 @@ Compare any two managers in the league with detailed statistics.
 - **Chips**: Used/remaining chips for current half (2025/26 rules: reset at GW20)
 - **Value**: Squad value, bank balance
 - **Playstyle**: Template overlap scores for both League and World templates
-- **Analytics (Tier 2)**: Form momentum, recovery rate (with InfoTooltip explanations)
+- **Analytics (Tier 2)**: Form momentum, recovery rate
 
 **Tier 2 Analytics:**
 | Metric | Calculation | Values |
@@ -1096,7 +1092,7 @@ Compare any two managers in the league with detailed statistics.
 | Maverick | 0-2 | Highly contrarian |
 
 ### Player Details Modal
-Detailed player stats modal accessible from pitch players in ManagerModal or Analytics page.
+Detailed player stats modal accessible from pitch players in ManagerModal.
 
 **Key files:**
 - `src/features/PlayerDetails/PlayerDetails.tsx` - Main modal component with tabbed interface
@@ -1260,7 +1256,6 @@ We use [Lucide React](https://lucide.dev/) for SVG icons (dark theme compatible)
 | Defensive Options | `Shield` | `#14B8A6` (teal) |
 | Time to Sell | `TrendingDown` | `#EF4444` (red) |
 | Game Rewards | `Trophy` | `#FFD700` (gold) |
-| Head-to-Head | `Swords` | `#9333ea` (purple) |
 
 ## TODO / Tech Debt
 

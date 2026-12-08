@@ -28,16 +28,12 @@ check_snapshot_impact() {
 
     # Header affects all page snapshots
     if echo "$STAGED_FILES" | grep -qE "Header\.(tsx|module\.css)"; then
-        SNAPSHOT_WARNING="Header changes affect: dashboard, analytics, statistics snapshots"
+        SNAPSHOT_WARNING="Header changes affect: dashboard and statistics snapshots"
     fi
 
     # View-specific components
     if echo "$STAGED_FILES" | grep -qE "views/Dashboard|LeagueStandings|GameweekCountdown"; then
         SNAPSHOT_WARNING="${SNAPSHOT_WARNING:+$SNAPSHOT_WARNING\n}Dashboard component changes may affect: dashboard snapshots"
-    fi
-
-    if echo "$STAGED_FILES" | grep -qE "views/Analytics|features/HeadToHead|features/Recommendations"; then
-        SNAPSHOT_WARNING="${SNAPSHOT_WARNING:+$SNAPSHOT_WARNING\n}Analytics component changes may affect: analytics, head-to-head snapshots"
     fi
 
     if echo "$STAGED_FILES" | grep -qE "views/Statistics|features/BenchPoints|features/CaptainSuccess|features/LeaguePosition"; then

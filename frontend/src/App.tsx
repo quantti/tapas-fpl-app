@@ -6,7 +6,6 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { ManagerIdProvider } from './contexts/ManagerIdProvider';
 import { Account } from './views/Account';
-import { Analytics } from './views/Analytics';
 import { Dashboard } from './views/Dashboard';
 import { Statistics } from './views/Statistics';
 
@@ -21,7 +20,6 @@ function App() {
             <Routes>
               <Route path="/" element={<Dashboard />} />
               <Route path="/statistics" element={<Statistics />} />
-              <Route path="/analytics" element={<Analytics />} />
               <Route path="/account" element={<Account />} />
             </Routes>
           </main>
