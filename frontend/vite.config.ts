@@ -7,8 +7,6 @@ import svgr from 'vite-plugin-svgr';
 
 import { getBranding } from './src/config/branding';
 
-const packageJson = JSON.parse(readFileSync('./package.json', 'utf-8'));
-
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const branding = getBranding(loadEnv(mode, process.cwd(), 'VITE_'));
@@ -71,9 +69,6 @@ export default defineConfig(({ mode }) => {
         // Pattern for class name generation
         generateScopedName: '[name]__[local]--[hash:base64:5]',
       },
-    },
-    define: {
-      __APP_VERSION__: JSON.stringify(packageJson.version),
     },
   };
 });

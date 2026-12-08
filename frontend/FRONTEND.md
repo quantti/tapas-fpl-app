@@ -1262,10 +1262,6 @@ We use [Lucide React](https://lucide.dev/) for SVG icons (dark theme compatible)
 | Game Rewards | `Trophy` | `#FFD700` (gold) |
 | Head-to-Head | `Swords` | `#9333ea` (purple) |
 
-## Release Notes
-
-Semantic Release generates GitHub release notes and updates `CHANGELOG.md` from conventional commits.
-
 ## TODO / Tech Debt
 
 - [ ] **Inconsistent CSS file naming**: Some CSS files use `*.module.css` (correct) while others use plain `*.css`. All component styles should use CSS Modules naming (`ComponentName.module.css`). Files to fix:
