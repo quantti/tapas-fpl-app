@@ -70,7 +70,6 @@ A Fantasy Premier League companion app for tracking league standings, player sta
 - [x] Game Scores (live scores, match events, bonus points, DefCon)
 - [x] Player details modal (xG/xA stats, form, fixtures, history)
 - [x] Cookie consent banner (GDPR-compliant)
-- [x] Release notification banner
 - [x] Head-to-Head manager comparison with template overlap score
 - [x] Points Against - tracks FPL points conceded by each team
 

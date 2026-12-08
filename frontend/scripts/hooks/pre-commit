@@ -32,7 +32,7 @@ check_snapshot_impact() {
     fi
 
     # View-specific components
-    if echo "$STAGED_FILES" | grep -qE "views/Dashboard|LeagueStandings|GameweekCountdown|ReleaseNotification"; then
+    if echo "$STAGED_FILES" | grep -qE "views/Dashboard|LeagueStandings|GameweekCountdown"; then
         SNAPSHOT_WARNING="${SNAPSHOT_WARNING:+$SNAPSHOT_WARNING\n}Dashboard component changes may affect: dashboard snapshots"
     fi
 

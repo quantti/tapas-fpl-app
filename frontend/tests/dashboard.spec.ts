@@ -75,6 +75,10 @@ test.describe('Dashboard - Mobile', () => {
     await menuButton.click();
     await expect(nav).toBeVisible();
 
+    await expect(nav.getByRole('link', { name: 'Roadmap', exact: true })).toHaveCount(0);
+    await expect(nav.getByRole('link', { name: "What's New", exact: true })).toHaveCount(0);
+    await expect(page.getByTestId('release-notification')).toHaveCount(0);
+
     // Close menu
     await menuButton.click();
     await expect(nav).not.toBeVisible();

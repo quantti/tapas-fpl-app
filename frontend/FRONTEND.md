@@ -11,10 +11,9 @@ React 18 + TypeScript + Vite application for the Tapas FPL companion app.
 | `/` | `Dashboard` | Main view: league standings, transfers, countdown |
 | `/statistics` | `Statistics` | Stats cards, bench points, captain success, charts |
 | `/analytics` | `Analytics` | Player recommendations |
-| `/changelog` | `Changelog` | Release notes history |
 
 **Header Navigation:**
-- Hamburger menu with links to Dashboard, Statistics, Changelog
+- Hamburger menu with links to Dashboard, Statistics, Analytics, and Login
 - Dark mode toggle (iOS-style switch)
 - Active page highlighting
 
@@ -140,7 +139,7 @@ function PlayerCardContainer({ playerId, liveContext }: Props) {
 |------|----------|----------|
 | Data fetching | `services/queries/` | `useFplData`, `useLiveScoring`, `usePlayerDetails` |
 | Feature logic | `hooks/` or co-located | `usePlayerLiveStats`, `useTheme` |
-| UI-only | `hooks/` | `useReleaseNotification` |
+| UI-only | `hooks/` | `useTheme` |
 
 ## Path Aliases
 
@@ -615,7 +614,6 @@ React hooks for data fetching, state management, and business logic.
 | Hook | Purpose | Key Returns |
 |------|---------|-------------|
 | `useTheme()` | Dark/light theme with system preference | `{ theme, toggleTheme, setTheme }` |
-| `useReleaseNotification()` | Release banner visibility | `{ showNotification, dismiss }` |
 
 ### Cookie Consent (`hooks/useCookieConsent.ts`)
 Utility functions for cookie consent checks (not a hook, but related utilities).
@@ -1154,16 +1152,6 @@ GDPR-compliant cookie consent using `vanilla-cookieconsent` library.
 
 **Categories:** Necessary (read-only), Preferences, Analytics
 
-### Release Notification
-Dismissible banner on Dashboard alerting users to new releases.
-
-**Key files:**
-- `src/config/releases.ts` - Shared releases data
-- `src/hooks/useReleaseNotification.ts` - Hook managing visibility
-- `src/components/ReleaseNotification.tsx` - Blue info banner component
-
-**Display format:** `✨ v0.13.0 — 1 new feature`
-
 ## Testing
 
 ### Testing Philosophy
@@ -1274,31 +1262,9 @@ We use [Lucide React](https://lucide.dev/) for SVG icons (dark theme compatible)
 | Game Rewards | `Trophy` | `#FFD700` (gold) |
 | Head-to-Head | `Swords` | `#9333ea` (purple) |
 
-## Release Notes Workflow
+## Release Notes
 
-**IMPORTANT**: Before every `feat:` or `fix:` commit, add a release note first.
-
-### Process
-1. Complete your feature or fix
-2. Add release note: `node scripts/add-release-note.js "Title" "Description" [type]`
-3. Stage all changes including Changelog.tsx
-4. Commit with `feat:` or `fix:` prefix
-
-### Commands
-```bash
-# Add a feature release note
-node scripts/add-release-note.js "Feature Title" "Description" feature
-
-# Add a fix release note
-node scripts/add-release-note.js "Bug Fix Title" "What was fixed." fix
-
-# Interactive mode
-node scripts/add-release-note.js
-```
-
-### Files
-- `src/views/Changelog.tsx` - User-visible changelog
-- `scripts/add-release-note.js` - CLI tool to add notes
+Semantic Release generates GitHub release notes and updates `CHANGELOG.md` from conventional commits.
 
 ## TODO / Tech Debt
 

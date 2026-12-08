@@ -2,8 +2,6 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 
-import { Changelog } from '../views/Changelog';
-
 import { Footer } from './Footer';
 import { Header } from './Header';
 
@@ -30,10 +28,5 @@ describe('configured display names', () => {
       </MemoryRouter>
     );
     expect(screen.getByRole('link', { name: 'Example League' })).toHaveAttribute('href', '/');
-  });
-
-  it('shows the configured league on the changelog page', () => {
-    render(<Changelog />);
-    expect(screen.getByText('Updates and improvements to Example League')).toBeInTheDocument();
   });
 });

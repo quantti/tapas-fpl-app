@@ -11,7 +11,6 @@ import { LeagueUpdating } from 'components/LeagueUpdating';
 import { LoadingState } from 'components/LoadingState';
 import { ManagerModal } from 'components/ManagerModal';
 import { PreviousSeasonStandings } from 'components/PreviousSeasonStandings';
-import { ReleaseNotification } from 'components/ReleaseNotification';
 
 import { useFplData } from 'services/queries/useFplData';
 import { useLiveScoring } from 'services/queries/useLiveScoring';
@@ -107,7 +106,6 @@ export function Dashboard() {
   if (!currentGameweek && nextEvent) {
     return (
       <div className={styles.Dashboard}>
-        <ReleaseNotification />
         <GameweekCountdown
           deadline={nextEvent.deadline_time}
           gameweekId={nextEvent.id}
@@ -131,9 +129,6 @@ export function Dashboard() {
 
   return (
     <div className={styles.Dashboard}>
-      {/* New Release Banner */}
-      <ReleaseNotification />
-
       {/* League Recalculating Banner */}
       {leaguesUpdating && <LeagueUpdating />}
 

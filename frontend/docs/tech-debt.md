@@ -487,9 +487,8 @@ services/queries/          # Data-fetching hooks (moved from hooks/)
 ├── usePlayerDetails.ts
 └── useRecommendedPlayers.ts
 
-hooks/                     # UI-only hooks (theme, release notification)
+hooks/                     # UI-only hooks
 ├── useTheme.ts
-├── useReleaseNotification.ts
 └── useCookieConsent.ts
 
 components/                # Truly shared UI components

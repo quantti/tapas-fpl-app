@@ -75,7 +75,6 @@
   - [ ] Update Dashboard to use Layout
   - [ ] Update Statistics to use Layout
   - [ ] Update Analytics to use Layout
-  - [ ] Update Roadmap to use Layout
   - [ ] Remove duplicated width/padding styles from individual view CSS modules
 
 ### Performance
